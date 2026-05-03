@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>دوائي في مصر</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+<link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<!-- AUTH SECTION -->
+<div id="authSection">
+	<!-- LOGIN -->
+	<div class="auth-screen" id="screen-login">
+		<div class="auth-split-left">
+			<div class="auth-logo-wrap"><img src="assets/logo.png" alt="دوائي في مصر" class="auth-logo-img"/></div>
+			<div class="auth-illus"><img src="assets/signin.png" alt=""/></div>
+		</div>
+		<div class="auth-split-right">
+			<div class="auth-form-box">
+				<h1 class="af-title">مرحبًا بعودتك</h1>
+				<p class="af-sub">سجّل دخولك للوصول إلى معلومات الأدوية بشكل آمن ودقيق.</p>
+				<form onsubmit="return false">
+					<div class="af-field"><label>البريد الإلكتروني</label><input type="email" placeholder="ادخل بريدك الإلكتروني"/></div>
+					<div class="af-field">
+						<label>الرقم السري</label>
+						<div class="af-input-wrap">
+							<input type="password" id="loginPass" placeholder="ادخل الرقم السري"/>
+							<button type="button" class="af-eye" onclick="togglePass('loginPass',this)"><i class="fa-regular fa-eye-slash"></i></button>
+						</div>
+						<a href="#" class="af-forgot" onclick="goAuth('forgot');return false">نسيت الرقم السري؟</a>
+					</div>
+					<button type="button" class="af-btn-primary" onclick="goApp('home')">تسجيل الدخول</button>
+					<div class="af-or"><span>أو</span></div>
+					<button type="button" class="af-btn-social"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""/>تسجيل الدخول بحساب جوجل</button>
+					<button type="button" class="af-btn-social af-btn-fb"><i class="fa-brands fa-facebook-f"></i>تسجيل الدخول بحساب فيس بوك</button>
+					<p class="af-switch">ليس لديك حساب؟ <a href="#" onclick="goAuth('register');return false">إنشاء حساب جديد</a></p>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!-- REGISTER -->
+	<div class="auth-screen hidden" id="screen-register">
+		<div class="auth-split-left">
+			<div class="auth-logo-wrap"><img src="assets/logo.png" alt="دوائي في مصر" class="auth-logo-img"/></div>
+			<div class="auth-illus"><img src="assets/signup.png" alt=""/></div>
+		</div>
+		<div class="auth-split-right">
+			<div class="auth-form-box">
+				<h1 class="af-title">ابدأ رحلتك نحو استخدام آمن للأدوية</h1>
+				<p class="af-sub">أنشئ حسابًا مجانيًا وابدأ في الوصول لمعلومات دقيقة وموثوقة.</p>
+				<form onsubmit="return false">
+					<div class="af-field"><label>الاسم بالكامل</label><input type="text" placeholder="ادخل الاسم بالكامل"/></div>
+					<div class="af-field"><label>البريد الإلكتروني</label><input type="email" placeholder="ادخل بريدك الإلكتروني"/></div>
+					<div class="af-field"><label>الرقم السري</label><div class="af-input-wrap"><input type="password" id="regPass" placeholder="ادخل الرقم السري"/><button type="button" class="af-eye" onclick="togglePass('regPass',this)"><i class="fa-regular fa-eye-slash"></i></button></div></div>
+					<div class="af-field"><label>تأكيد الرقم السري</label><div class="af-input-wrap"><input type="password" id="regPass2" placeholder="تأكيد الرقم السري"/><button type="button" class="af-eye" onclick="togglePass('regPass2',this)"><i class="fa-regular fa-eye-slash"></i></button></div></div>
+					<button type="button" class="af-btn-primary" onclick="goAuth('otp')">إنشاء حساب</button>
+					<div class="af-or"><span>أو</span></div>
+					<button type="button" class="af-btn-social"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""/>التسجيل بحساب جوجل</button>
+					<button type="button" class="af-btn-social af-btn-fb"><i class="fa-brands fa-facebook-f"></i>التسجيل بحساب فيس بوك</button>
+					<p class="af-switch">لديك حساب بالفعل؟ <a href="#" onclick="goAuth('login');return false">تسجيل الدخول</a></p>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!-- FORGOT PASSWORD -->
+	<div class="auth-screen hidden" id="screen-forgot">
+		<div class="auth-split-left auth-split-left--light">
+			<div class="auth-logo-wrap"><img src="assets/logo.png" alt="دوائي في مصر" class="auth-logo-img"/></div>
+			<div class="auth-illus"><img src="assets/auth-forgot.png" alt=""/></div>
+		</div>
+		<div class="auth-split-right auth-split-right--light">
+			<div class="auth-form-box">
+				<h1 class="af-title af-title--blue">نسيت كلمة المرور؟</h1>
+				<p class="af-note-big">ولا يهمك</p>
+				<p class="af-sub af-sub--gray">اكتب الإيميل بتاعك وإحنا هنساعدك ترجع حسابك بكل سهولة.</p>
+				<form onsubmit="return false">
+					<div class="af-field af-field--light"><label class="lbl-dark">البريد الإلكتروني</label><input class="inp-light" type="email" placeholder="ادخل بريدك الإلكتروني"/></div>
+					<button type="button" class="af-btn-primary" onclick="goAuth('otp')">التالي</button>
+					<p class="af-hint">هنتأكد إن الإيميل ده مرتبط بحسابك وهنبعتلك رسالة فيها لينك تغيّر بيه كلمة المرور.</p>
+				</form>
+			</div>
+		</div>
+	</div>
+	<!-- OTP -->
+	<div class="auth-screen hidden" id="screen-otp">
+		<div class="auth-split-left auth-split-left--light">
+			<div class="auth-logo-wrap"><img src="assets/logo.png" alt="دوائي في مصر" class="auth-logo-img"/></div>
+			<div class="auth-illus"><img src="assets/auth-otp.png" alt=""/></div>
+		</div>
+		<div class="auth-split-right auth-split-right--light">
+			<div class="auth-form-box">
+				<h1 class="af-title af-title--blue">بعتنالك رسالة تأكيد</h1>
+				<p class="af-sub af-sub--gray">لو الإيميل اللي كتبته مسجّل عندنا، هتلاقي الكود وصلك</p>
+				<div class="otp-group">
+					<input class="otp-box" maxlength="1" oninput="otpNext(this,1)"/>
+					<input class="otp-box" maxlength="1" oninput="otpNext(this,2)"/>
+					<input class="otp-box" maxlength="1" oninput="otpNext(this,3)"/>
+					<input class="otp-box" maxlength="1" oninput="otpNext(this,4)"/>
+				</div>
+				<button type="button" class="af-btn-primary" onclick="goAuth('newpass')">التالي</button>
+				<p class="af-switch mt12"><a href="#" onclick="goAuth('forgot');return false">اعادة ارسال الكود</a></p>
+			</div>
+		</div>
+	</div>
+	<!-- NEW PASSWORD -->
+	<div class="auth-screen hidden" id="screen-newpass">
+		<div class="auth-split-left auth-split-left--light">
+			<div class="auth-logo-wrap"><img src="assets/logo.png" alt="دوائي في مصر" class="auth-logo-img"/></div>
+			<div class="auth-illus"><img src="assets/auth-newpass.png" alt=""/></div>
+		</div>
+		<div class="auth-split-right auth-split-right--light">
+			<div class="auth-form-box">
+				<h1 class="af-title af-title--blue">انشئ كلمة مرور جديدة</h1>
+				<form onsubmit="return false">
+					<div class="af-field af-field--light"><label class="lbl-dark">الرقم السري</label><div class="af-input-wrap"><input class="inp-light" type="password" id="np1" placeholder="ادخل الرقم السري"/><button type="button" class="af-eye af-eye--dark" onclick="togglePass('np1',this)"><i class="fa-regular fa-eye-slash"></i></button></div></div>
+					<div class="af-field af-field--light"><label class="lbl-dark">تأكيد الرقم السري</label><div class="af-input-wrap"><input class="inp-light" type="password" id="np2" placeholder="تأكيد الرقم السري"/><button type="button" class="af-eye af-eye--dark" onclick="togglePass('np2',this)"><i class="fa-regular fa-eye-slash"></i></button></div></div>
+					<button type="button" class="af-btn-primary" onclick="goApp('home')">تسجيل الدخول</button>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- APP SECTION -->
+<div id="appSection" class="hidden">
+<!-- FAB AI Button -->
+<button class="fab-ai hidden" id="fabAI" onclick="goPage('chat')"><i class="fa-solid fa-robot"></i> اسأل المساعد الذكي</button>
+	<!-- LANDING -->
+	<div class="page" id="pg-landing">
+		<div class="landing-hero">
+			<nav class="landing-nav">
+				<button class="ln-btn-start" onclick="goAuth('register')">ابدأ الآن</button>
+				<div class="ln-links">
+					<a href="#" onclick="goPage('articles');return false">اهم النصائح والأرشادات</a>
+					<a href="#" onclick="goPage('home');return false">كيف يعمل؟</a>
+					<a href="#" onclick="goPage('home');return false">الرئيسية</a>
+				</div>
+				<div class="ln-logo" onclick="goPage('landing')" style="cursor:pointer">
+					<img src="assets/logo.png" alt="دوائي في مصر"/>
+					<span>دوائي في مصر</span>
+				</div>
+			</nav>
+			<div class="landing-hero-content">
+				<h1>دليلك الطبي الذكي<br/><span class="hero-blue">لفهم الأدوية</span></h1>
+				<p>نوفّر لك معلومات طبية دقيقة حول الأدوية والعلاجات، وذلك بالاعتماد على تقنيات الذكاء الاصطناعي لعرض المحتوى بشكل مبسّط وموثوق</p>
+				<button class="btn-ask-ai" onclick="goApp('chat')"><i class="fa-solid fa-wand-magic-sparkles"></i> اسأل المساعد الذكي</button>
+			</div>
+		</div>
+	</div>
+	<!-- APP HEADER -->
+	<header class="app-header hidden" id="appHeader">
+		<div class="ah-inner">
+			<button class="ah-ai-btn" onclick="goPage('chat')"><i class="fa-solid fa-robot"></i> اسأل المساعد الذكي</button>
+			<nav class="ah-nav" id="ahNav">
+				<a class="ah-lnk" data-pg="home" href="#" onclick="goPage('home');return false">الرئيسية</a>
+				<a class="ah-lnk" data-pg="articles" href="#" onclick="goPage('articles');return false">المقالات</a>
+				<a class="ah-lnk" data-pg="videos" href="#" onclick="goPage('videos');return false">الفيديوهات</a>
+				<a class="ah-lnk" data-pg="pharmacy" href="#" onclick="goPage('pharmacy');return false">أدويتي</a>
+			</nav>
+			<div class="ah-brand" onclick="goPage('home')" style="cursor:pointer">
+				<img src="assets/logo.png" alt="logo" class="ah-logo"/>
+				<span>دوائي في مصر</span>
+			</div>
+		</div>
+	</header>
+	<!-- APP BODY -->
+	<div class="app-body" id="appBody">
+		<!-- SIDEBAR -->
+		<aside class="app-sidebar hidden" id="appSidebar">
+			<div class="sb-brand">
+				<img src="assets/logo.png" alt="" class="sb-logo"/>
+				<div><strong>دوائي مصر</strong><small>المرجع الطبي الموثوق</small></div>
+			</div>
+			<nav class="sb-nav">
+				<a class="sb-lnk" data-pg="home" href="#" onclick="goPage('home');return false"><i class="fa-solid fa-house"></i> الرئيسية</a>
+				<a class="sb-lnk" data-pg="articles" href="#" onclick="goPage('articles');return false"><i class="fa-regular fa-newspaper"></i> المقالات</a>
+				<a class="sb-lnk" data-pg="videos" href="#" onclick="goPage('videos');return false"><i class="fa-solid fa-video"></i> الفيديوهات</a>
+				<a class="sb-lnk" data-pg="pharmacy" href="#" onclick="goPage('pharmacy');return false"><i class="fa-solid fa-pills"></i> أدويتي</a>
+				<a class="sb-lnk" data-pg="chat" href="#" onclick="goPage('chat');return false"><i class="fa-solid fa-robot"></i> المساعد الذكي</a>
+			</nav>
+			<div class="sb-cta-wrap">
+				<button class="sb-ai-cta" onclick="goPage('chat')"><i class="fa-solid fa-wand-magic-sparkles"></i> اسأل المساعد الذكي</button>
+			</div>
+		</aside>
+		<!-- PAGES -->
+		<main class="pages-wrap">
+			<!-- HOME -->
+			<div class="page hidden" id="pg-home">
+				<h1 class="page-title">مقارنة الأدوية</h1>
+				<p class="page-desc">تحليل دقيق للفروقات بين الأدوية الأكثر شيوعًا في السوق المصري لمساعدتك على اتخاذ قرار مستنير.</p>
+				<div class="compare-wrap">
+					<aside class="compare-side">
+						<div class="cs-ai-card">
+							<div class="cs-ai-icon"><i class="fa-solid fa-robot"></i></div>
+							<h4>تحتاج تحليل أعمق؟</h4>
+							<p>المساعد الذكي يمكنه تحليل التفاعلات الدوائية بناءً على تاريخك المرضي</p>
+							<button onclick="goPage('chat')"><i class="fa-solid fa-robot"></i> اسأل المساعد الذكي الآن</button>
+						</div>
+						<div class="cs-warn-box">
+							<i class="fa-solid fa-triangle-exclamation"></i>
+							<p><strong>تنبيه هام:</strong> كلا الدواءين يحتويان على نفس المادة الفعالة. لا تتناولهما معًا بدون استشارة الطبيب.</p>
+						</div>
+						<div class="cs-img-card" onclick="goPage('medicine')" style="cursor:pointer">
+							<img src="assets/drug-comparison.png" alt=""/>
+						</div>
+					</aside>
+					<div class="compare-table-wrap">
+						<div class="ct-head">
+							<div class="ct-lbl"></div>
+							<div class="ct-drug ct-drug--active"><span class="ctd-name">بانادول (Panadol)</span><span class="ctd-dose">أقراص — 500 مجم</span></div>
+							<div class="ct-drug"><span class="ctd-name">أدول (Adol)</span><span class="ctd-dose">أقراص — 500 مجم</span></div>
+						</div>
+						<div class="ct-row"><div class="ct-lbl-cell"><i class="fa-solid fa-flask-vial"></i> المادة الفعالة</div><div class="ct-val">باراسيتامول (Paracetamol)</div><div class="ct-val">باراسيتامول (Paracetamol)</div></div>
+						<div class="ct-row"><div class="ct-lbl-cell"><i class="fa-solid fa-stethoscope"></i> الاستخدام الرئيسي</div><div class="ct-val">مسكن للألم الخفيف، خافض للحرارة، الصداع العرضي</div><div class="ct-val">تسكين الآلام العامة، تخفيف أعراض البرد</div></div>
+						<div class="ct-row"><div class="ct-lbl-cell"><i class="fa-solid fa-triangle-exclamation"></i> الآثار الجانبية</div><div class="ct-val ct-muted">نادرة جداً عند الالتزام بالجرعة المحددة</div><div class="ct-val ct-muted">نادرة جداً عند الالتزام بالجرعة</div></div>
+						<div class="ct-row"><div class="ct-lbl-cell"><i class="fa-solid fa-tag"></i> السعر التقريبي</div><div class="ct-val ct-price ct-price--green">15 ج.م <small>علبة (20 قرص)</small></div><div class="ct-val ct-price">28 ج.م <small>علبة (24 قرص)</small></div></div>
+					</div>
+				</div>			<footer class="app-page-footer">
+				<div class="apf-disclaimer"><i class="fa-solid fa-circle-info"></i><span>تنبيه: المعلومات المقدمة في هذا التطبيق لأغراض تعليمية فقط ولا تغني عن استشارة الطبيب المختص.</span></div>
+				<div class="apf-links"><a href="#">سياسة الخصوصية</a><a href="#">شروط الاستخدام</a><a href="#">تواصل معنا</a></div>
+				<p class="apf-copy">© 2026 دوائي في مصر. جميع الحقوق محفوظة.</p>
+			</footer>			</div>
+			<!-- ARTICLES -->
+			<div class="page hidden" id="pg-articles">
+				<div class="filter-tabs">
+					<button class="ftab active" onclick="setTab(this)">الكل</button>
+					<button class="ftab" onclick="setTab(this)">الأمراض المزمنة</button>
+					<button class="ftab" onclick="setTab(this)">سلامة الأدوية</button>
+					<button class="ftab" onclick="setTab(this)">الفيتامينات</button>
+				</div>
+				<h1 class="page-title">المقالات الطبية</h1>
+				<p class="page-desc">اكتشف أحدث المعلومات الطبية الموثوقة حول سلامة الأدوية، الأمراض المزمنة، والفيتامينات.</p>
+				<div class="articles-hero-row">
+					<div class="art-ai-card">
+						<div class="aai-icon"><i class="fa-solid fa-robot"></i></div>
+						<h4>هل لديك سؤال دوائي محدد؟</h4>
+						<p>مساعدنا الذكي مدرب على تقديم معلومات دقيقة حول الجرعات والتداخلات الدوائية.</p>
+						<button onclick="goPage('chat')"><i class="fa-solid fa-arrow-left"></i> ابدأ المحادثة الآن</button>
+					</div>
+					<div class="art-hero-card" onclick="goPage('article-detail')" style="cursor:pointer">
+						<div class="ahc-label">سلامة الأدوية</div>
+						<img src="assets/articles.png" alt=""/>
+						<div class="ahc-text">
+							<h3>دليلك الكامل لتجنب التفاعلات الدوائية الخطيرة</h3>
+							<p>تعرف على كيفية قراءة النشرات الطبية والتحذيرات الأساسية لضمان سلامتك.</p>
+						</div>
+					</div>
+				</div>
+				<div class="arts-3col">
+					<article class="art-card" onclick="goPage('article-detail')" style="cursor:pointer"><span class="art-cat">الأمراض المزمنة</span><h4>إدارة ضغط الدم: نصائح يومية لحياة أفضل</h4><p>خطوات ستساعدك لضبط قراءاتك الشريانية...</p><span class="art-more">اقرأ المزيد ←</span></article>
+					<article class="art-card" onclick="goPage('article-detail')" style="cursor:pointer"><span class="art-cat">الفيتامينات</span><h4>فيتامين D: لماذا يلقب بفيتامين الشمس؟</h4><p>تعرف على أهمية فيتامين D وكيفية الحصول عليه بشكل آمن...</p><span class="art-more">اقرأ المزيد ←</span></article>
+					<article class="art-card" onclick="goPage('article-detail')" style="cursor:pointer"><span class="art-cat">سلامة الأدوية</span><h4>كيفية تخزين الأدوية بشكل صحيح في المنزل</h4><p>الحرارة والرطوبة قد تفسد دوائك. تعلم الطرق الذهبية لحفظ الأدوية...</p><span class="art-more">اقرأ المزيد ←</span></article>
+				</div>
+				<div class="safety-bar">
+					<i class="fa-solid fa-triangle-exclamation"></i>
+					<div><strong>تنبيه سلامة: لا تخلط الأدوية دون استشارة</strong><p>دمج أدوية الضغط مع المكملات العشبية قد يؤدي إلى تهبوط حاد.</p></div>
+					<button onclick="goPage('chat')">عرض قائمة التداخلات</button>
+				</div>
+				<h3 class="sec-title">أحدث الإضافات</h3>
+				<div class="recent-list">
+					<div class="recent-item" onclick="goPage('article-detail')" style="cursor:pointer"><img src="assets/body.png" alt=""/><div><h5>مستقبل علاج السكري: تقنيات جديدة في 2026</h5><p>نظرة عميقة على أحدث الأجهزة والبروتوكولات العلاجية...</p><small><i class="fa-solid fa-user"></i> د. أحمد سمير <i class="fa-regular fa-clock"></i> 5 دقائق قراءة</small></div></div>
+					<div class="recent-item" onclick="goPage('article-detail')" style="cursor:pointer"><img src="assets/body-1.png" alt=""/><div><h5>أهمية شرب الماء مع الأدوية الفوارة</h5><p>لماذا يجب تحديد كمية محددة من الماء عند تناول...</p><small><i class="fa-solid fa-user"></i> د. مريم جلال <i class="fa-regular fa-clock"></i> 3 دقائق قراءة</small></div></div>
+				</div>
+			<footer class="app-page-footer">
+				<div class="apf-disclaimer"><i class="fa-solid fa-circle-info"></i><span>تنبيه: المعلومات المقدمة في هذا التطبيق لأغراض تعليمية فقط ولا تغني عن استشارة الطبيب المختص.</span></div>
+				<div class="apf-links"><a href="#">سياسة الخصوصية</a><a href="#">شروط الاستخدام</a><a href="#">تواصل معنا</a></div>
+				<p class="apf-copy">© 2026 دوائي في مصر. جميع الحقوق محفوظة.</p>
+			</footer>
+			</div>
+			<div class="page hidden" id="pg-article-detail">
+				<div class="ad-layout">
+					<div class="ad-main">
+						<span class="breadcrumb-tag">صحة القلب</span>
+						<h1 class="ad-title">دليلك الشامل لإدارة ضغط الدم المرتفع بطرق طبيعية وطبية</h1>
+						<div class="ad-meta">
+							<img src="https://i.pravatar.cc/32?img=12" class="av-img" alt=""/>
+							<span>د. أحمد محمود — أخصائي أمراض القلب والأوعية</span>
+							<span><i class="fa-regular fa-calendar"></i> 15 مارس 2024</span>
+							<div class="ad-actions"><button><i class="fa-regular fa-bookmark"></i></button><button><i class="fa-solid fa-share-nodes"></i></button></div>
+						</div>
+						<img src="assets/article-detail.png" class="ad-hero" alt=""/>
+						<p>يُعتبر ضغط الدم المرتفع "القاتل الصامت" لأنه قد لا يسبب أعراضًا واضحة، ولكنه يزيد بشكل كبير من خطر الإصابة بأمراض القلب والسكتة الدماغية.</p>
+						<h4>ما هو ضغط الدم المرتفع؟</h4>
+						<p>يحدث ارتفاع ضغط الدم عندما تكون قوة دفع الدم ضد جدران الشرايين عالية جدًا باستمرار.</p>
+						<div class="ad-tip-box"><i class="fa-solid fa-circle-info"></i><div><strong>نصيحة طبية هامة</strong><p>الالتزام بمواعيد الدواء هو الركيزة الأساسية للسيطرة على الضغط.</p></div></div>
+						<h4>خطوات عملية لخفض الضغط</h4>
+						<ul class="ad-list">
+							<li><i class="fa-solid fa-circle-check"></i><div><strong>تقليل تناول الصوديوم:</strong> حاول ألا يتجاوز استهلاكك اليومي من الملح 1500 مجم.</div></li>
+							<li><i class="fa-solid fa-circle-check"></i><div><strong>ممارسة النشاط البدني:</strong> 30 دقيقة من المشي السريع يوميًا.</div></li>
+							<li><i class="fa-solid fa-circle-check"></i><div><strong>نظام داش الغذائي:</strong> التركيز على الفواكه والخضروات والحبوب الكاملة.</div></li>
+						</ul>
+						<div class="ad-warn-box"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>تحذير من التفاعلات الدوائية</strong><p>بعض أدوية الضغط قد تتفاعل مع المسكنات الشائعة مثل الإيبروبروفين.</p></div></div>
+					</div>
+					<aside class="ad-sidebar">
+						<div class="art-ai-card"><div class="aai-icon"><i class="fa-solid fa-robot"></i></div><h4>لديك استفسار حول هذا الموضوع؟</h4><p>مساعدنا الذكي مدرب على تقديم معلومات دقيقة حول إدارة ضغط الدم.</p><button onclick="goPage('chat')">اسأل المساعد الآن</button></div>
+						<div class="related-arts"><h5><i class="fa-regular fa-newspaper"></i> مقالات ذات صلة</h5><div class="ra-item"><span class="ra-cat">التغذية</span><a>أفضل 10 أطعمة لتقوية عضلة القلب</a></div><div class="ra-item"><span class="ra-cat">الأدوية</span><a>متى يجب تناول دواء الضغط؟</a></div><div class="ra-item"><span class="ra-cat">اللياقة</span><a>تمارين آمنة لمرضى الضغط المرتفع</a></div></div>
+					</aside>
+				</div>
+			</div>
+			<!-- VIDEOS -->
+			<div class="page hidden" id="pg-videos">
+				<div class="filter-tabs">
+					<button class="ftab active" onclick="setTab(this)">الكل</button>
+					<button class="ftab" onclick="setTab(this)">إسعافات أولية</button>
+					<button class="ftab" onclick="setTab(this)">دليل الأدوية</button>
+					<button class="ftab" onclick="setTab(this)">صحة عامة</button>
+				</div>
+				<h1 class="page-title">مكتبة الفيديوهات الصحية</h1>
+				<p class="page-desc">تعلم من الخبراء من خلال فيديوهات تعليمية قصيرة وموثوقة حول الصحة والأدوية.</p>
+				<div class="vids-top-grid">
+					<div class="vid-featured" onclick="goPage('video-detail')" style="cursor:pointer">
+						<div class="vf-thumb"><img src="assets/videos.png" alt=""/><div class="play-btn"><i class="fa-solid fa-play"></i></div><span class="vf-badge">عاجل</span><span class="vf-dur">80 دقيقة</span></div>
+						<div class="vf-info"><span class="v-cat">إسعافات أولية</span><h3>كيفية التعامل مع الأزمات القلبية المفاجئة</h3><p>دليل خطوة بخطوة للتعامل مع حالات الطوارئ القلبية حتى وصول الإسعاف.</p></div>
+					</div>
+					<div class="vid-small-card" onclick="goPage('video-detail')" style="cursor:pointer">
+						<div class="vsc-t"><img src="assets/frame-85.png" alt=""/><span class="vsc-dur">05:20</span></div>
+						<span class="v-cat">دليل الأدوية</span><h5>الفرق بين المسكنات الشائعة</h5><small>متى تستخدم الباراسيتامول مقابل الإيبروفين؟</small>
+					</div>
+				</div>
+				<div class="vids-row">
+					<div class="vid-card" onclick="goPage('video-detail')" style="cursor:pointer"><div class="vc-t"><img src="assets/frame-90.png" alt=""/><span class="vc-dur">12:00</span></div><span class="v-cat">إسعافات أولية</span><h5>تجهيز حقيبة الإسعافات المنزلية</h5><p>المستلزمات الضرورية التي يجب أن تتوفر لديك.</p></div>
+					<div class="vid-card" onclick="goPage('video-detail')" style="cursor:pointer"><div class="vc-t"><img src="assets/frame-186.png" alt=""/><span class="vc-dur">06:15</span></div><span class="v-cat">صحة عامة</span><h5>الاستشارات الطبية عن بعد</h5><p>كيف تستفيد من مواعيدك الطبية مع الأطباء.</p></div>
+					<div class="vid-card" onclick="goPage('video-detail')" style="cursor:pointer"><div class="vc-t"><img src="assets/desktop-2.png" alt=""/><span class="vc-dur">03:45</span></div><span class="v-cat">صحة عامة</span><h5>قراءة ضغط الدم بطريقة صحيحة</h5><p>تعلم كيفية قياس ضغطك بدقة والفارق بين القراءات.</p></div>
+				</div>
+				<div class="vids-ai-cta"><img src="assets/logo.png" alt="" class="vac-logo"/><div><h4>لم تجد ما تبحث عنه؟</h4><p>المساعد الذكي جاهز للإجابة على جميع استفساراتك.</p></div><button onclick="goPage('chat')"><i class="fa-solid fa-robot"></i> تحدث مع المساعد الذكي الآن</button></div>
+				<footer class="app-page-footer">
+					<div class="apf-disclaimer"><i class="fa-solid fa-circle-info"></i><span>تنبيه: المعلومات المقدمة في هذا التطبيق لأغراض تعليمية فقط ولا تغني عن استشارة الطبيب المختص.</span></div>
+					<div class="apf-links"><a href="#">سياسة الخصوصية</a><a href="#">شروط الاستخدام</a><a href="#">تواصل معنا</a></div>
+					<p class="apf-copy">© 2026 دوائي في مصر. جميع الحقوق محفوظة.</p>
+				</footer>
+			</div>
+			<!-- VIDEO DETAIL -->
+			<div class="page hidden" id="pg-video-detail">
+				<div class="vd-layout">
+					<aside class="vd-side">
+						<h4 class="vd-side-title">فيديوهات ذات صلة</h4>
+						<div class="vd-rel" onclick="goPage('video-detail')" style="cursor:pointer"><img src="assets/frame-85.png" alt=""/><div><strong>أفضل 5 أطعمة لخفض ضغط الدم طبيعيًا</strong><small>د. أمل دليمي 12 ألف مشاهدة</small></div></div>
+						<div class="vd-rel" onclick="goPage('video-detail')" style="cursor:pointer"><img src="assets/frame-90.png" alt=""/><div><strong>كيف تقرأ ضغط دمك في المنزل بشكل صحيح</strong><small>د. نبيل يوسف 85 ألف مشاهدة</small></div></div>
+						<div class="vd-rel" onclick="goPage('video-detail')" style="cursor:pointer"><img src="assets/frame-186.png" alt=""/><div><strong>مخاطر التوقف المفاجئ عن أدوية الضغط</strong><small>د. سامي دياغو 34 ألف مشاهدة</small></div></div>
+						<div class="vd-tip"><i class="fa-solid fa-lightbulb"></i><div><strong>نصيحة اليوم</strong><p>تقليل الملح ليس كافيًا. اتجنب الأملاح الصناعية والأطعمة المصنعة.</p></div></div>
+					</aside>
+					<div class="vd-main">
+						<div class="vd-player"><img src="assets/video-player.png" alt=""/><div class="play-btn play-btn-lg"><i class="fa-solid fa-play"></i></div></div>
+						<h2 class="vd-title">كيفية التعامل مع الآثار الجانبية لأدوية ضغط الدم الشائعة</h2>
+						<div class="vd-meta"><img src="https://i.pravatar.cc/32?img=8" class="av-img" alt=""/><span>د. أحمد محمود — استشاري القلب</span><span><i class="fa-regular fa-calendar"></i> 12 مارس 2026</span><span><i class="fa-regular fa-eye"></i> 45.2 ألف مشاهدة</span></div>
+						<p>في هذا الفيديو التفصيلي، يستعرض الدكتور أحمد محمود أهم النصائح الطبية للتعامل مع الآثار الجانبية التي قد تظهر عند البدء في تناول أدوية ضغط الدم.</p>
+						<div class="vd-ai-sum">
+							<h4><i class="fa-solid fa-robot"></i> ملخص الذكاء الاصطناعي (أهم النقاط) ✨</h4>
+							<div class="vd-sum-grid">
+								<div class="vds-card vds-blue"><i class="fa-regular fa-clock"></i><strong>أفضل وقت للتناول</strong><p>يوصى بتناول الدواء في الصباح الباكر لتجنب الانخفاضات الليلية.</p></div>
+								<div class="vds-card vds-blue"><i class="fa-solid fa-droplet"></i><strong>شرب السوائل</strong><p>الحفاظ على رطوبة الجسم يساعد من الآثار الجانبية لأدوية الضغط.</p></div>
+								<div class="vds-card vds-warn"><i class="fa-solid fa-triangle-exclamation"></i><strong>متى تطلب المساعدة؟</strong><p>إذا شعرت بدوار شديد أو ضيق في النفس، توقف فوراً واتصل بالطوارئ.</p></div>
+							</div>
+							<button class="btn-blue-full" onclick="goPage('chat')"><i class="fa-solid fa-robot"></i> هل لديك استفسار محدد عن الفيديو؟ اسأل الذكاء الاصطناعي الآن</button>
+						</div>
+						<div class="vd-disc"><i class="fa-solid fa-circle-info"></i><p><strong>تنبيه طبي:</strong> المعلومات الواردة في هذا الفيديو تعليمية فقط ولا تغني عن استشارة طبيب مختص.</p></div>
+					</div>
+				</div>
+			</div>
+			<!-- MEDICINE DETAIL -->
+			<div class="page hidden" id="pg-medicine">
+				<div class="md-page">
+					<div class="md-top-row">
+						<div class="md-info">
+							<span class="md-cat-tag">ANALGESIC / PAINKILLER</span>
+							<h1 class="md-name-en">Panadol Extra</h1>
+							<h2 class="md-name-ar">بانادول إكسترا</h2>
+							<button class="btn-listen"><i class="fa-solid fa-volume-high"></i> اسمع تعليمات الاستخدام</button>
+							<div class="md-ai-box">
+								<div class="md-ai-lbl"><i class="fa-solid fa-robot"></i> بساطة كده.. (ملخص الذكاء الاصطناعي)</div>
+								<p>البانادول إكسترا ده "المنقذ" في حالات الصداع الشديد وألم السنان. الفرق بينه وبين العادي إنه فيه مادة "كافيين" بتخلي المسكن يشتغل أسرع وأقوى.</p>
+							</div>
+						</div>
+						<div class="md-drug-img"><img src="assets/drug-details.png" alt="Panadol Extra"/></div>
+					</div>
+					<div class="md-interact-bar" onclick="goPage('chat')" style="cursor:pointer">
+						<i class="fa-solid fa-rotate"></i>
+						<span><strong>فحص التفاعلات الدوائية</strong> — تأكد إذا كان فيه تعارض مع أدويتك الحالية</span>
+						<i class="fa-solid fa-chevron-left"></i>
+					</div>
+					<div class="md-2col">
+						<div class="md-sec"><h4><i class="fa-solid fa-calendar-check"></i> الجرعة الموصى بها</h4><ul><li><i class="fa-solid fa-circle-check g"></i> قرص أو قرصين كل 4 إلى 6 ساعات حسب الحاجة.</li><li><i class="fa-solid fa-circle-check g"></i> لا تتجاوز 8 أقراص خلال 24 ساعة.</li><li><i class="fa-solid fa-circle-check g"></i> يُفضل تناوله بعد الأكل لتجنب إزعاج المعدة.</li></ul></div>
+						<div class="md-sec"><h4><i class="fa-solid fa-triangle-exclamation"></i> الآثار الجانبية</h4><span class="se-tag">أرق (بسبب الكافيين)</span><span class="se-tag se-warn">ضربات قلب سريعة</span><span class="se-tag se-warn">عصبية خفيفة</span><p class="se-note">* هذه الأعراض شائعة ومؤقتة.</p></div>
+					</div>
+					<div class="md-danger-bar"><i class="fa-solid fa-circle-exclamation"></i><div><strong>تفاعلات مهمة (يجب الحذر)</strong><p>احذر من تناول أدوية أخرى تحتوي على "باراسيتامول" في نفس الوقت لتجنب التسمم الكبدي.</p></div></div>
+					<div class="md-footer">
+						<div class="md-price-info">سعر العلبة (24 قرص)<strong class="md-price-val">35.00 EGP</strong></div>
+						<div class="md-btns"><button class="btn-add-cart" onclick="goPage('pharmacy')"><i class="fa-solid fa-cart-plus"></i> إضافة للسلة</button><button class="btn-refill" onclick="goPage('pharmacy')">إعادة طلب (Refill)</button></div>
+					</div>
+				</div>
+			</div>
+			<!-- METFORMIN INFO -->
+			<div class="page hidden" id="pg-medicine-info">
+				<div class="mi-wrap">
+					<div class="mi-hdr">ميتفورمين (Metformin)</div>
+					<div class="mi-sec mi-blue"><h4><i class="fa-solid fa-stethoscope"></i> الاستخدام</h4><p>يستخدم لعلاج مرض السكري من النوع الثاني عن طريق خفض مستوى الجلوكوز في الدم وتحسين استجابة الجسم للأنسولين.</p></div>
+					<div class="mi-sec mi-green"><h4><i class="fa-solid fa-circle-check"></i> الفوائد</h4><ul><li><i class="fa-solid fa-check"></i> خفض مستوى السكر في الدم بشكل فعال</li><li><i class="fa-solid fa-check"></i> تقليل خطر الإصابة بمضاعفات السكري</li><li><i class="fa-solid fa-check"></i> تحسين حساسية الأنسولين</li><li><i class="fa-solid fa-check"></i> آمن للاستخدام طويل المدى</li></ul></div>
+					<div class="mi-sec mi-yellow"><h4><i class="fa-solid fa-circle-info"></i> الأعراض الجانبية</h4><ul><li><i class="fa-solid fa-circle-info"></i> اضطرابات في الجهاز الهضمي</li><li><i class="fa-solid fa-circle-info"></i> نقص فيتامين B12 في حالات نادرة</li><li><i class="fa-solid fa-circle-info"></i> طعم معدني في الفم</li><li><i class="fa-solid fa-circle-info"></i> انخفاض الشهية</li></ul></div>
+					<div class="mi-sec mi-blue"><h4><i class="fa-solid fa-capsules"></i> الجرعة</h4><p>الجرعة الابتدائية: 500 ملغ مرتين يوميًا مع الطعام. يمكن زيادتها تدريجيًا حتى 2000-2550 ملغ يوميًا حسب استجابة المريض.</p></div>
+					<div class="mi-sec mi-white"><h4><i class="fa-solid fa-tag"></i> التكلفة التقريبية</h4><p class="mi-price-main">26.00 جنيه <span>سعر العلبة</span></p><p class="mi-price-green">1.30 جنيه <span>سعر الشريط</span></p></div>
+					<div class="mi-sec mi-red"><h4><i class="fa-solid fa-heart-pulse"></i> التفاعلات الدوائية</h4><ul><li><i class="fa-solid fa-circle r"></i> الكحول - قد يزيد من خطر حمض الحماض اللبني</li><li><i class="fa-solid fa-circle r"></i> أدوية الضغط - قد تتفاعل مع بعض أدوية ضغط الدم</li><li><i class="fa-solid fa-circle r"></i> صبغات الأشعة - يجب إيقافه قبل المحوسبات الإشعاعية</li></ul></div>
+					<h3 class="mi-alts-hdr"><i class="fa-solid fa-rotate"></i> علاجات بديلة مقترحة</h3>
+					<div class="mi-alts">
+						<div class="mi-alt"><div class="ma-head"><div class="ma-ico"><i class="fa-solid fa-capsules"></i></div><div><strong>جليميبرايد (Glimepiride)</strong></div></div><p>دواء يحفز البنكرياس لإفراز المزيد من الأنسولين بشكل فعال.</p><div class="ma-bar-lbl"><span>الفعالية</span><span>85%</span></div><div class="ma-bar"><span style="width:85%"></span></div><button class="btn-blue-sm" onclick="goPage('medicine-info')">عرض التفاصيل</button></div>
+						<div class="mi-alt"><div class="ma-head"><div class="ma-ico"><i class="fa-solid fa-capsules"></i></div><div><strong>إمباجليفلوزين (Empagliflozin)</strong></div></div><p>يساعد الكلى على التخلص من الجلوكوز الزائد عبر البول بشكل آمن.</p><div class="ma-bar-lbl"><span>الفعالية</span><span>88%</span></div><div class="ma-bar"><span style="width:88%"></span></div><button class="btn-blue-sm" onclick="goPage('medicine-info')">عرض التفاصيل</button></div>
+					</div>
+					<div class="mi-disclaimer"><h4><i class="fa-solid fa-triangle-exclamation"></i> تنبيه هام: استشر طبيبك قبل استخدام أي علاج</h4><p>المعلومات المقدمة لأغراض تعليمية فقط ولا تغني عن استشارة الطبيب المختص.</p></div>
+					<footer class="mi-footer"><p>المعلومات المقدمة استشارية فقط.</p><div class="mi-f-links"><a href="#">سياسة الخصوصية</a><a href="#">شروط الاستخدام</a><a href="#">تواصل معنا</a></div><p class="mi-copy">© 2026 دوائي في مصر. جميع الحقوق محفوظة.</p></footer>
+				</div>
+			</div>
+			<!-- CHAT PAGE -->
+			<div class="page hidden" id="pg-chat">
+				<div class="chat-layout">
+					<div class="chat-main">
+						<div class="chat-msgs" id="chatMsgs">
+							<div class="chat-ai-msg"><img src="assets/logo.png" class="chat-av" alt=""/><div class="chat-bubble chat-bubble-ai"><p>أهلًا! أنا المساعد الصحي الذكي. أقدر أساعدك تلاقي مقالات، أجاوب على أسئلة طبية، وأقدم توصيات شخصية.</p><span class="chat-time">08:26 PM</span></div></div>
+							<div class="chat-user-msg"><div class="chat-bubble chat-bubble-user">انت هنا بتعمل ايه؟<span class="chat-time">08:27 PM</span></div></div>
+							<div class="chat-ai-msg"><img src="assets/logo.png" class="chat-av" alt=""/><div class="chat-bubble chat-bubble-ai"><p>أنا هنا عشان أساعدك تلاقي معلومات صحية موثوقة! تقدر تسألني عن:</p><ul><li>حالات طبية محددة</li><li>خيارات العلاج والأدوية</li><li>نصائح نمط حياة صحي</li><li>الصحة النفسية والعافية</li><li>الرعاية الوقائية والفحوصات</li></ul><p>عاوز تعرف عن إيه النهاردة؟</p><span class="chat-time">08:26 PM</span></div></div>
+						</div>
+						<div class="chat-input-row">
+							<button class="cir-send" onclick="sendChat()"><i class="fa-solid fa-paper-plane"></i></button>
+							<input id="chatInput" placeholder="اسألني علي اي حاجة ...."/>
+						</div>
+					</div>
+					<aside class="chat-side">
+						<div class="chat-side-hdr"><img src="assets/logo.png" class="cs-logo" alt=""/><div><strong>المساعد الصحي الذكي</strong><span class="cs-online"><i class="fa-solid fa-circle"></i> متصل جاهز للمساعدة</span></div><button class="cs-close" onclick="goPage('home')">✕</button></div>
+						<div class="cs-history-lbl">المحادثات السابقة</div>
+						<div class="cs-hist"><div class="cs-h active">تحذير من تداخل الأدوية</div><div class="cs-h">استفسار عن جرعة أوميفيل</div><div class="cs-h">أدوية الضغط في الصيام</div></div>
+						<div class="cs-suggest-lbl">أسئلة مقترحة</div>
+						<div class="cs-sug" onclick="askQ(this.innerText)">هل يُنقع أخذ المسكن على معدة خاوية؟</div>
+						<div class="cs-sug cs-sug-blue" onclick="askQ(this.innerText)">إيه البديل المصري الأرخص لدواء المعدة؟</div>
+						<div class="cs-sug cs-sug-red" onclick="askQ(this.innerText)">أعمل إيه لو نسيت جرعة الدواء؟</div>
+					</aside>
+				</div>
+			</div>
+			<!-- PHARMACY -->
+			<div class="page hidden" id="pg-pharmacy">
+				<div class="ph-wrap">
+					<div class="ph-top">
+						<div><h1 class="ph-title">صيدليتي</h1><p class="ph-sub">مرحبا بك مرة أخرى. حالة أدويتك اليوم تبدو آمنة.</p></div>
+						<span class="ph-safe"><i class="fa-solid fa-shield-check"></i> لا توجد تعارضات مكتشفة</span>
+					</div>
+					<div class="ph-layout">
+						<div class="ph-left-col">
+							<div class="ph-check-card"><h4><i class="fa-solid fa-rotate"></i> فاحص التفاعلات الدوائية</h4><p>نقوم بفحص قائمة أدويتك الحالية للتأكد من عدم وجود تعارضات ضارة.</p><div class="ph-ci ok"><i class="fa-solid fa-shield-check"></i> بانادول + كونكور — آمن للاستخدام</div><div class="ph-ci warn"><i class="fa-solid fa-triangle-exclamation"></i><div><strong>تنبيه وقائي</strong><p>المعلومات التفصيلية مع "كونكور" للحصول على النتائج المحسنة.</p></div></div><button class="btn-white-sm" onclick="goPage('chat')">إجراء فحص شامل الآن</button></div>
+							<div class="ph-pharm-img" onclick="goPage('chat')" style="cursor:pointer"><img src="assets/frame-186.png" alt=""/><div class="ph-img-ovl"><i class="fa-solid fa-location-dot"></i><span>تحدث مع صيدلي دوائي الآن</span></div></div>
+							<div class="ph-refill"><i class="fa-regular fa-bell"></i><div><strong>تذكير إعادة الملء</strong><p>دواء "كونكور" ستنفذ خلال 3 أيام. هل تود طلب عبوة جديدة؟</p></div><button class="btn-green">اطلب الآن</button></div>
+						</div>
+						<div class="ph-right-col">
+							<div class="ph-meds-hdr"><h3>قائمة الأدوية الحالية</h3><button class="btn-add-med"><i class="fa-solid fa-plus"></i> إضافة دواء جديد</button></div>
+							<div class="ph-meds-grid">
+								<div class="ph-med-card" onclick="goPage('medicine')" style="cursor:pointer"><div class="pmc-top"><div><span class="badge-green-sm">نشط</span><h4>بانادول أدفانس</h4><p>مسكن للألم — قرص واحد</p></div><button class="pmc-more"><i class="fa-solid fa-ellipsis-vertical"></i></button></div><div class="pmc-time"><i class="fa-regular fa-clock"></i> الجرعة القادمة — <strong>الساعة 8 مساء</strong></div></div>
+								<div class="ph-med-card" onclick="goPage('medicine')" style="cursor:pointer"><div class="pmc-top"><div><span class="badge-green-sm">نشط</span><h4>كونكور 5 مجم</h4><p>ضبط الدم — نصف قرص</p></div><button class="pmc-more"><i class="fa-solid fa-ellipsis-vertical"></i></button></div><div class="pmc-time"><i class="fa-regular fa-clock"></i> الجرعة القادمة — <strong>الساعة 9 صباحًا</strong></div></div>
+								<div class="ph-commit"><div class="pcc-ring"><svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="26" fill="none" stroke="#e5e7eb" stroke-width="6"/><circle cx="30" cy="30" r="26" fill="none" stroke="#1a56db" stroke-width="6" stroke-dasharray="149 164" stroke-dashoffset="41" stroke-linecap="round"/></svg><span>٪٩٢</span></div><p>ملخص الالتزام</p></div>
+								<div class="ph-add-supp" onclick="goPage('chat')" style="cursor:pointer"><i class="fa-solid fa-plus"></i><span>أضف فيتامينات أو مكملات</span></div>
+							</div>
+							<h4 class="ph-vitals-title">الإحصاءات الحيوية</h4>
+							<div class="ph-vitals">
+								<div class="pv-card pv-red"><i class="fa-solid fa-heart-pulse"></i><strong>ضربات القلب</strong><span class="pv-val">72 <small>BPM</small></span></div>
+								<div class="pv-card pv-blue"><i class="fa-solid fa-droplet"></i><strong>ضغط الدم</strong><span class="pv-val">120/80 <small>mmHg</small></span></div>
+								<div class="pv-card pv-green"><i class="fa-regular fa-chart-bar"></i><strong>النشاط</strong><span class="pv-val">4,500 <small>خطوة</small></span></div>
+							</div>
+						</div>
+					</div>
+					<footer class="ph-footer"><p>© 2026 دوائي في مصر — المعلومات المقدمة لأغراض تعليمية فقط</p><div class="phf-links"><a href="#">سياسة الخصوصية</a><a href="#">شروط الاستخدام</a><a href="#">تواصل معنا</a></div></footer>
+				</div>
+			</div>
+		</main>
+	</div>
+</div>
+<!-- FLOATING CHAT MODAL -->
+<div class="chat-modal hidden" id="chatModal">
+	<div class="cm-header"><div class="cm-hdr-left"><div class="cm-hdr-avatar"><i class="fa-solid fa-robot"></i></div><div><strong>المساعد الصحي الذكي</strong><span class="cm-online"><i class="fa-solid fa-circle"></i> متصل جاهز للمساعدة</span></div></div><button onclick="closeChatModal()">✕</button></div>
+	<div class="cm-msgs" id="cmMsgs"><div class="cm-ai"><img src="assets/logo.png" class="cm-av" alt=""/><div class="cm-bubble">أهلًا! أنا المساعد الصحي الذكي. أقدر أساعدك في إيه النهاردة؟<span class="cm-time">08:26 PM</span></div></div></div>
+	<div class="cm-input"><button class="cm-send" onclick="sendModalChat()"><i class="fa-solid fa-paper-plane"></i></button><input id="cmInput" placeholder="اسألني علي اي حاجة ...."/></div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
