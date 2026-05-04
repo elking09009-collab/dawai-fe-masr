@@ -1,4 +1,7 @@
 (function(){
+  var DEMO_EMAIL='demo@dawaeegypt.com';
+  var DEMO_PASS='Demo@1234';
+
   function goAuth(name){
     document.getElementById('appSection').classList.add('hidden');
     document.getElementById('authSection').classList.remove('hidden');
@@ -17,6 +20,25 @@
     document.getElementById('appSidebar').classList.remove('hidden');
     document.getElementById('fabAI').classList.remove('hidden');
     goPage(page);
+  }
+
+  function fillDemoLogin(){
+    var email=document.getElementById('loginEmail');
+    var pass=document.getElementById('loginPass');
+    if(email) email.value=DEMO_EMAIL;
+    if(pass) pass.value=DEMO_PASS;
+  }
+
+  function loginSubmit(){
+    var email=document.getElementById('loginEmail');
+    var pass=document.getElementById('loginPass');
+    var emailVal=email?email.value.trim():'';
+    var passVal=pass?pass.value:'';
+    if(emailVal===DEMO_EMAIL&&passVal===DEMO_PASS){
+      goApp('home');
+      return;
+    }
+    alert('بيانات الدخول غير صحيحة. استخدم البيانات التجريبية الظاهرة أعلى النموذج.');
   }
   function goPage(name){
     document.querySelectorAll('.page').forEach(function(p){ p.classList.add('hidden'); });
@@ -121,6 +143,8 @@
   window.goAuth=goAuth;
   window.goApp=goApp;
   window.goPage=goPage;
+  window.fillDemoLogin=fillDemoLogin;
+  window.loginSubmit=loginSubmit;
   window.togglePass=togglePass;
   window.otpNext=otpNext;
   window.sendChat=sendChat;

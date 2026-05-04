@@ -21,8 +21,14 @@
 			<div class="auth-form-box">
 				<h1 class="af-title">مرحبًا بعودتك</h1>
 				<p class="af-sub">سجّل دخولك للوصول إلى معلومات الأدوية بشكل آمن ودقيق.</p>
+				<div class="login-cred-box">
+					<div class="login-cred-title">بيانات تسجيل دخول تجريبية</div>
+					<div class="login-cred-row">البريد الإلكتروني: demo@dawaeegypt.com</div>
+					<div class="login-cred-row">الرقم السري: Demo@1234</div>
+					<button type="button" class="login-cred-fill" onclick="fillDemoLogin()">استخدام البيانات التجريبية تلقائيًا</button>
+				</div>
 				<form onsubmit="return false">
-					<div class="af-field"><label>البريد الإلكتروني</label><input type="email" placeholder="ادخل بريدك الإلكتروني"/></div>
+					<div class="af-field"><label>البريد الإلكتروني</label><input id="loginEmail" type="email" placeholder="ادخل بريدك الإلكتروني"/></div>
 					<div class="af-field">
 						<label>الرقم السري</label>
 						<div class="af-input-wrap">
@@ -31,7 +37,7 @@
 						</div>
 						<a href="#" class="af-forgot" onclick="goAuth('forgot');return false">نسيت الرقم السري؟</a>
 					</div>
-					<button type="button" class="af-btn-primary" onclick="goApp('home')">تسجيل الدخول</button>
+					<button type="button" class="af-btn-primary" onclick="loginSubmit()">تسجيل الدخول</button>
 					<div class="af-or"><span>أو</span></div>
 					<button type="button" class="af-btn-social"><img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt=""/>تسجيل الدخول بحساب جوجل</button>
 					<button type="button" class="af-btn-social af-btn-fb"><i class="fa-brands fa-facebook-f"></i>تسجيل الدخول بحساب فيس بوك</button>
